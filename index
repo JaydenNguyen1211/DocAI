@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocAI — Trợ lý tài liệu thông minh cho doanh nghiệp Việt</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0f0f0f;
+  --ink-2: #3a3a3a;
+  --ink-3: #6b6b6b;
+  --ink-4: #9b9b9b;
+  --surface: #ffffff;
+  --surface-1: #f7f7f5;
+  --surface-2: #f0f0ec;
+  --accent: #1a5cff;
+  --accent-light: #e8eeff;
+  --accent-dark: #1244cc;
+  --success: #0d7a4e;
+  --success-light: #e6f5ee;
+  --border: #e4e4e0;
+  --border-strong: #c8c8c2;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+.display { font-family: 'Sora', sans-serif; }
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.logo {
+  font-family: 'Sora', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.logo-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 14px;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 14px !important;
+  transition: background 0.15s !important;
+}
+.nav-cta:hover { background: var(--accent-dark) !important; color: #fff !important; }
+
+/* HERO */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+.hero-eyebrow span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: inline-block; }
+.hero h1 {
+  font-family: 'Sora', sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--ink-2);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  max-width: 440px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+/* Hero visual */
+.hero-visual {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  position: relative;
+}
+.file-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.file-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.file-icon.word { background: #e8f0fe; }
+.file-icon.excel { background: #e6f5ee; }
+.file-icon.pdf { background: #fce8e6; }
+.file-info { flex: 1; }
+.file-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.file-status { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.file-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.badge-done { background: var(--success-light); color: var(--success); }
+.badge-processing {
+  background: var(--accent-light);
+  color: var(--accent);
+  display: flex; align-items: center; gap: 4px;
+}
+.pulse {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-stat-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.hero-stat {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  text-align: center;
+}
+.hero-stat-num { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); }
+.hero-stat-label { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+/* SECTION BASE */
+section { padding: 5rem 2rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.section-sub {
+  font-size: 16px;
+  color: var(--ink-2);
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+/* HOW IT WORKS */
+.how-bg { background: var(--surface-1); }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(12.5% + 20px);
+  right: calc(12.5% + 20px);
+  height: 1px;
+  background: var(--border-strong);
+  z-index: 0;
+}
+.step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+.step-num {
+  width: 56px; height: 56px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 auto 1rem;
+}
+.step-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.step-desc { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+
+/* FEATURES */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+.feat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.feat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.feat-icon-wrap {
+  width: 44px; height: 44px;
+  background: var(--accent-light);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 20px;
+}
+.feat-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.feat-desc { font-size: 13.5px; color: var(--ink-3); line-height: 1.55; }
+
+/* SECURITY */
+.security-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+.security-points { display: flex; flex-direction: column; gap: 1.25rem; }
+.sec-point { display: flex; gap: 1rem; align-items: flex-start; }
+.sec-icon {
+  width: 40px; height: 40px;
+  background: var(--success-light);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.sec-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.sec-desc { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+.security-visual {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+}
+.arch-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.arch-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  width: 200px;
+  text-align: center;
+}
+.arch-box.highlight { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+.arch-arrow {
+  font-size: 11px;
+  color: var(--ink-4);
+  padding: 4px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.arch-arrow-line { width: 1px; height: 16px; background: var(--border-strong); }
+.arch-note { font-size: 11px; color: var(--success); font-weight: 500; background: var(--success-light); padding: 2px 8px; border-radius: 999px; }
+
+/* PRICING */
+.pricing-bg { background: var(--surface-1); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+.pricing-card.featured {
+  border: 2px solid var(--accent);
+}
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.plan-name { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+.plan-tagline { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.plan-price { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 700; color: var(--ink); }
+.plan-price span { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.plan-margin { font-size: 11px; color: var(--success); font-weight: 500; }
+.plan-divider { border: none; border-top: 1px solid var(--border); }
+.plan-limits { display: flex; flex-direction: column; gap: 5px; }
+.limit-item { display: flex; justify-content: space-between; font-size: 12px; }
+.limit-key { color: var(--ink-3); }
+.limit-val { font-weight: 500; color: var(--ink); }
+.plan-features { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.pf { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; line-height: 1.4; }
+.pf.yes { color: var(--ink-2); }
+.pf.no { color: var(--ink-4); }
+.check { color: var(--success); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.cross { color: var(--ink-4); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+.plan-btn {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  margin-top: auto;
+}
+.plan-btn-primary { background: var(--accent); color: #fff; }
+.plan-btn-primary:hover { background: var(--accent-dark); }
+.plan-btn-secondary { background: var(--surface-1); color: var(--ink); border: 1px solid var(--border-strong); }
+.plan-btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* PERKS */
+.perks-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  justify-content: center;
+}
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.perk-icon { font-size: 16px; }
+
+/* CTA SECTION */
+.cta-section {
+  background: var(--ink);
+  color: #fff;
+}
+.cta-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+.cta-section .section-label { color: #7b9fff; }
+.cta-section .section-title { color: #fff; }
+.cta-section .section-sub { color: #b0b0b0; margin: 0 auto 2rem; }
+.cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-white {
+  background: #fff;
+  color: var(--ink);
+  padding: 13px 28px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.btn-white:hover { opacity: 0.9; }
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  padding: 13px 28px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: border-color 0.15s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.7); }
+
+/* FOOTER */
+footer {
+  background: var(--surface-1);
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+footer strong { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.25rem; }
+  .hero h1 { font-size: 30px; }
+  .steps { grid-template-columns: repeat(2,1fr); }
+  .steps::before { display: none; }
+  .features-grid { grid-template-columns: 1fr; }
+  .security-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">DocAI <span class="logo-dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="#tinh-nang">Tính năng</a></li>
+      <li><a href="#bao-mat">Bảo mật</a></li>
+      <li><a href="#bang-gia">Bảng giá</a></li>
+      <li><a href="#dung-thu" class="nav-cta">Dùng thử miễn phí</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="container">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow"><span></span> Ứng dụng AI cho doanh nghiệp Việt</div>
+      <h1 class="display">Xử lý tài liệu<br><em>nhanh gấp 10 lần</em><br>với trí tuệ AI</h1>
+      <p class="hero-sub">DocAI tự động soạn hợp đồng, xử lý Excel, tóm tắt tài liệu ngay trên máy bạn — không cần IT, không lo lộ dữ liệu.</p>
+      <div class="hero-actions">
+        <a href="#dung-thu" class="btn-primary">Dùng thử 14 ngày miễn phí →</a>
+        <a href="#tinh-nang" class="btn-secondary">Xem tính năng</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="file-demo">
+        <div class="file-icon word">📄</div>
+        <div class="file-info">
+          <div class="file-name">Hợp đồng mua bán Q2.docx</div>
+          <div class="file-status">Soạn tự động từ mẫu</div>
+        </div>
+        <span class="file-badge badge-done">✓ Hoàn thành</span>
+      </div>
+      <div class="file-demo">
+        <div class="file-icon excel">📊</div>
+        <div class="file-info">
+          <div class="file-name">Danh sách công nợ T6.xlsx</div>
+          <div class="file-status">Đang phân tích dữ liệu...</div>
+        </div>
+        <span class="file-badge badge-processing"><span class="pulse"></span> Đang xử lý</span>
+      </div>
+      <div class="file-demo">
+        <div class="file-icon pdf">📋</div>
+        <div class="file-info">
+          <div class="file-name">Báo cáo tài chính 2024.pdf</div>
+          <div class="file-status">Tóm tắt điều khoản rủi ro</div>
+        </div>
+        <span class="file-badge badge-done">✓ Hoàn thành</span>
+      </div>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <div class="hero-stat-num">10×</div>
+          <div class="hero-stat-label">Nhanh hơn</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">0</div>
+          <div class="hero-stat-label">File rời máy bạn</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">85%</div>
+          <div class="hero-stat-label">Tiết kiệm thời gian</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="cach-hoat-dong">
+  <div class="container">
+    <div class="section-label">Cách hoạt động</div>
+    <div class="section-title display">Đơn giản, không cần IT</div>
+    <div class="section-sub">Bạn chỉ cần mở file và ra lệnh. DocAI lo phần còn lại.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Cài đặt ứng dụng</div>
+        <div class="step-desc">Tải về và cài trên máy tính Windows. Không cần server, không cần IT hỗ trợ.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Chọn file cần xử lý</div>
+        <div class="step-desc">Mở file Word, Excel, PDF từ máy tính. File không rời khỏi máy bạn.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Ra lệnh bằng tiếng Việt</div>
+        <div class="step-desc">Nhập yêu cầu như "Soạn hợp đồng" hay "Tóm tắt điều khoản rủi ro".</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Nhận kết quả ngay</div>
+        <div class="step-desc">DocAI sửa trực tiếp file của bạn. Mở ra là xong, không cần tải về.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="tinh-nang">
+  <div class="container">
+    <div class="section-label">Tính năng</div>
+    <div class="section-title display">Làm được việc thật,<br>không chỉ chat</div>
+    <div class="section-sub">DocAI can thiệp trực tiếp vào file — không phải chỉ gợi ý.</div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon-wrap">📄</div>
+        <div class="feat-title">Soạn hợp đồng & báo giá</div>
+        <div class="feat-desc">Tự động điền thông tin vào mẫu có sẵn. Soạn xong trong 2 phút thay vì 2 giờ.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap">📊</div>
+        <div class="feat-title">Xử lý Excel thông minh</div>
+        <div class="feat-desc">Dọn dữ liệu lộn xộn, tạo công thức, chuyển PDF hóa đơn sang Excel tự động.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap">🔍</div>
+        <div class="feat-title">Tóm tắt & highlight rủi ro</div>
+        <div class="feat-desc">Đọc hợp đồng dài, tìm điều khoản bất lợi và tóm tắt lại bằng tiếng Việt rõ ràng.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap">🌐</div>
+        <div class="feat-title">Dịch tài liệu Anh ↔ Việt</div>
+        <div class="feat-desc">Dịch toàn bộ file Word giữ nguyên định dạng. Không cần copy-paste từng đoạn.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap">📝</div>
+        <div class="feat-title">Viết content & JD tuyển dụng</div>
+        <div class="feat-desc">Tạo bài đăng mạng xã hội, mô tả sản phẩm, tin tuyển dụng hàng loạt.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon-wrap">🤖</div>
+        <div class="feat-title">Xử lý hàng loạt</div>
+        <div class="feat-desc">Chọn cả thư mục, DocAI xử lý tất cả file cùng lúc — tiết kiệm hàng giờ mỗi tuần.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="how-bg" id="bao-mat">
+  <div class="container">
+    <div class="section-label">Bảo mật</div>
+    <div class="section-title display">File của bạn<br>không rời khỏi máy bạn</div>
+    <div class="security-grid">
+      <div class="security-points">
+        <div class="sec-point">
+          <div class="sec-icon">🔒</div>
+          <div>
+            <div class="sec-title">File lưu trên máy bạn</div>
+            <div class="sec-desc">DocAI là ứng dụng desktop — file Word, Excel, PDF không bao giờ được upload lên server nào.</div>
+          </div>
+        </div>
+        <div class="sec-point">
+          <div class="sec-icon">📡</div>
+          <div>
+            <div class="sec-title">Chỉ text nội dung được gửi đi</div>
+            <div class="sec-desc">Khi xử lý, chỉ nội dung text được gửi lên AI để phân tích. Không phải file gốc.</div>
+          </div>
+        </div>
+        <div class="sec-point">
+          <div class="sec-icon">🗑️</div>
+          <div>
+            <div class="sec-title">Xóa ngay sau xử lý</div>
+            <div class="sec-desc">Nội dung text gửi lên không được lưu trữ. Xử lý xong là xóa hoàn toàn.</div>
+          </div>
+        </div>
+        <div class="sec-point">
+          <div class="sec-icon">🇻🇳</div>
+          <div>
+            <div class="sec-title">Hỗ trợ tiếng Việt hoàn toàn</div>
+            <div class="sec-desc">Ra lệnh bằng tiếng Việt tự nhiên. Kết quả trả về đúng văn phong tiếng Việt.</div>
+          </div>
+        </div>
+      </div>
+      <div class="security-visual">
+        <div style="font-size:13px; font-weight:600; color:var(--ink); margin-bottom:1.5rem;">Luồng dữ liệu</div>
+        <div class="arch-diagram">
+          <div class="arch-box">💻 Máy tính của bạn<br><span style="font-size:11px;color:var(--ink-3);">File Word/Excel/PDF</span></div>
+          <div class="arch-arrow">
+            <div class="arch-arrow-line"></div>
+            <div class="arch-note">Chỉ text, không phải file</div>
+            <div class="arch-arrow-line"></div>
+          </div>
+          <div class="arch-box highlight">⚡ DocAI xử lý<br><span style="font-size:11px;">Gửi nội dung lên AI</span></div>
+          <div class="arch-arrow">
+            <div class="arch-arrow-line"></div>
+            <div class="arch-note">Kết quả trả về</div>
+            <div class="arch-arrow-line"></div>
+          </div>
+          <div class="arch-box">💻 Máy tính của bạn<br><span style="font-size:11px;color:var(--ink-3);">File được sửa trực tiếp</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-bg" id="bang-gia">
+  <div class="container">
+    <div class="section-label">Bảng giá</div>
+    <div class="section-title display">Giá rõ ràng,<br>không phí ẩn</div>
+    <div class="section-sub">Tất cả gói đều bao gồm cài đặt miễn phí và hỗ trợ bằng tiếng Việt.</div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div>
+          <div class="plan-name">Cơ bản</div>
+          <div class="plan-tagline">Thử AI lần đầu</div>
+        </div>
+        <div>
+          <div class="plan-price">990K <span>/tháng</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-limits">
+          <div class="limit-item"><span class="limit-key">Tác vụ/tháng</span><span class="limit-val">50</span></div>
+          <div class="limit-item"><span class="limit-key">Người dùng</span><span class="limit-val">1</span></div>
+          <div class="limit-item"><span class="limit-key">Hỗ trợ</span><span class="limit-val">Zalo</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-features">
+          <div class="pf yes"><span class="check">✓</span>Soạn hợp đồng theo mẫu</div>
+          <div class="pf yes"><span class="check">✓</span>Soạn báo giá tự động</div>
+          <div class="pf yes"><span class="check">✓</span>Kiểm tra lỗi văn bản</div>
+          <div class="pf yes"><span class="check">✓</span>Dịch tài liệu Anh ↔ Việt</div>
+          <div class="pf yes"><span class="check">✓</span>Viết content (10 bài/tháng)</div>
+          <div class="pf no"><span class="cross">—</span>PDF → Excel</div>
+          <div class="pf no"><span class="cross">—</span>Chatbot khách hàng</div>
+        </div>
+        <a href="#dung-thu" class="plan-btn plan-btn-secondary">Bắt đầu miễn phí</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="popular-badge">Phổ biến nhất</div>
+        <div>
+          <div class="plan-name">Tiêu chuẩn</div>
+          <div class="plan-tagline">Tiết kiệm 1 nhân sự</div>
+        </div>
+        <div>
+          <div class="plan-price">2.49M <span>/tháng</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-limits">
+          <div class="limit-item"><span class="limit-key">Tác vụ/tháng</span><span class="limit-val">200</span></div>
+          <div class="limit-item"><span class="limit-key">Người dùng</span><span class="limit-val">3</span></div>
+          <div class="limit-item"><span class="limit-key">Hỗ trợ</span><span class="limit-val">Ưu tiên</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-features">
+          <div class="pf yes"><span class="check">✓</span>Soạn hợp đồng theo mẫu</div>
+          <div class="pf yes"><span class="check">✓</span>Soạn báo giá tự động</div>
+          <div class="pf yes"><span class="check">✓</span>Kiểm tra lỗi văn bản</div>
+          <div class="pf yes"><span class="check">✓</span>Dịch tài liệu Anh ↔ Việt</div>
+          <div class="pf yes"><span class="check">✓</span>Viết content không giới hạn</div>
+          <div class="pf yes"><span class="check">✓</span>PDF → Excel tự động</div>
+          <div class="pf yes"><span class="check">✓</span>Tóm tắt & highlight rủi ro</div>
+          <div class="pf yes"><span class="check">✓</span>Tóm tắt cuộc họp</div>
+          <div class="pf no"><span class="cross">—</span>Chatbot khách hàng</div>
+        </div>
+        <a href="#dung-thu" class="plan-btn plan-btn-primary">Bắt đầu miễn phí</a>
+      </div>
+
+      <div class="pricing-card">
+        <div>
+          <div class="plan-name">Chuyên nghiệp</div>
+          <div class="plan-tagline">AI như phòng ban riêng</div>
+        </div>
+        <div>
+          <div class="plan-price">4.99M <span>/tháng</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-limits">
+          <div class="limit-item"><span class="limit-key">Tác vụ/tháng</span><span class="limit-val">Không giới hạn</span></div>
+          <div class="limit-item"><span class="limit-key">Người dùng</span><span class="limit-val">10</span></div>
+          <div class="limit-item"><span class="limit-key">Hỗ trợ</span><span class="limit-val">Giờ hành chính</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-features">
+          <div class="pf yes"><span class="check">✓</span>Tất cả tính năng Tiêu chuẩn</div>
+          <div class="pf yes"><span class="check">✓</span>Chatbot Zalo / Website</div>
+          <div class="pf yes"><span class="check">✓</span>Lọc & chấm điểm CV</div>
+          <div class="pf yes"><span class="check">✓</span>Phân tích feedback khách</div>
+          <div class="pf yes"><span class="check">✓</span>Nhắc công nợ tự động</div>
+          <div class="pf yes"><span class="check">✓</span>Xử lý hàng loạt nhiều file</div>
+          <div class="pf no"><span class="cross">—</span>Tùy chỉnh theo yêu cầu</div>
+        </div>
+        <a href="#dung-thu" class="plan-btn plan-btn-secondary">Bắt đầu miễn phí</a>
+      </div>
+
+      <div class="pricing-card">
+        <div>
+          <div class="plan-name">Doanh nghiệp</div>
+          <div class="plan-tagline">Tùy chỉnh hoàn toàn</div>
+        </div>
+        <div>
+          <div class="plan-price">Từ 9.99M <span>/tháng</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-limits">
+          <div class="limit-item"><span class="limit-key">Tác vụ/tháng</span><span class="limit-val">Không giới hạn</span></div>
+          <div class="limit-item"><span class="limit-key">Người dùng</span><span class="limit-val">Không giới hạn</span></div>
+          <div class="limit-item"><span class="limit-key">Hỗ trợ</span><span class="limit-val">24/7 riêng</span></div>
+        </div>
+        <hr class="plan-divider">
+        <div class="plan-features">
+          <div class="pf yes"><span class="check">✓</span>Tất cả tính năng Chuyên nghiệp</div>
+          <div class="pf yes"><span class="check">✓</span>Tùy chỉnh theo quy trình riêng</div>
+          <div class="pf yes"><span class="check">✓</span>Tích hợp ERP / CRM hiện có</div>
+          <div class="pf yes"><span class="check">✓</span>Đào tạo nhân viên sử dụng</div>
+          <div class="pf yes"><span class="check">✓</span>Báo cáo sử dụng hàng tháng</div>
+          <div class="pf yes"><span class="check">✓</span>SLA uptime 99%</div>
+          <div class="pf yes"><span class="check">✓</span>Người phụ trách riêng</div>
+        </div>
+        <a href="#dung-thu" class="plan-btn plan-btn-secondary">Liên hệ tư vấn</a>
+      </div>
+
+    </div>
+
+    <div class="perks-row">
+      <div class="perk"><span class="perk-icon">🎁</span> Dùng thử 14 ngày miễn phí</div>
+      <div class="perk"><span class="perk-icon">📅</span> Thanh toán năm giảm 15%</div>
+      <div class="perk"><span class="perk-icon">👥</span> Giới thiệu khách tặng 1 tháng</div>
+      <div class="perk"><span class="perk-icon">🔒</span> File xử lý xong xóa ngay</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="dung-thu">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-label">Bắt đầu ngay hôm nay</div>
+      <h2 class="section-title display">Dùng thử miễn phí<br>14 ngày, không cần thẻ</h2>
+      <p class="section-sub">Cài trong 5 phút. Không cần IT. Không cần kiến thức công nghệ. Hỗ trợ tiếng Việt hoàn toàn.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-white">Tải về miễn phí →</a>
+        <a href="#" class="btn-ghost">Liên hệ tư vấn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>DocAI</strong> — Trợ lý tài liệu AI cho doanh nghiệp Việt Nam</p>
+  <p style="margin-top:6px;">© 2026 DocAI · <a href="#" style="color:var(--ink-3); text-decoration:none;">Chính sách bảo mật</a> · <a href="#" style="color:var(--ink-3); text-decoration:none;">Điều khoản sử dụng</a></p>
+</footer>
+
+</body>
+</html>
